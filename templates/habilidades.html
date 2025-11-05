@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/habilidades.css') }}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+{% endblock %}
+
+{% block title %}Habilidades{% endblock %}
+
+{% block content %}
+<section id="habilidades_page">
+  <h2 class="mayusculas">Mis Habilidades</h2>
+
+  <div class="contenedor-tarjetas">
+    {% if habilidades %}
+      {% for h in habilidades %}
+      <div class="habilidad {{ h.clase }}">
+        <div class="icono">
+          <i class="{{ h.icono }} fa-3x"></i>
+        </div>
+        <h3>{{ h.titulo }}</h3>
+        <p>{{ h.descripcion }}</p>
+      </div>
+      {% endfor %}
+    {% else %}
+      <p>Aún no hay habilidades cargadas en el sistema.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

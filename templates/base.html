@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Johan Fajardo{% endblock %}</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+  <!-- CSS principal -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+
+
+  <!-- Íconos 
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" />  -->
+
+  {% block head %}{% endblock %}
+</head>
+
+<body>
+
+  <div class="hamburger" onclick="toggleMenu()">☰</div>
+
+  <div class="hamburger" onclick="toggleMenu()">
+    <i class="fas fa-bars"></i>
+  </div>
+  <!-- Menú lateral móvil -->
+  <div class="menu-lateral" id="menuLateral">
+    <div class="redes-sociales">
+      <a href="https://wa.me/573118767007" target="_blank"><i class="bi bi-whatsapp"></i></a>
+      <a href="https://facebook.com/@johan.alexander.fajardo.tami" target="_blank"><i class="bi bi-facebook"></i></a>
+      <a href="https://instagram.com/@johanfajardo_22" target="_blank"><i class="bi bi-instagram"></i></a>
+      <a href="https://tiktok.com/@johanfajardo_22" target="_blank"><i class="bi bi-tiktok"></i></a>
+    </div>
+    <nav class="navegacion_principal">
+      <a href="{{ url_for('inicio') }}">Inicio</a>
+      <a href="{{ url_for('acerca') }}">Acerca de mí</a>
+      <a href="{{ url_for('mostrar_proyectos') }}">Proyectos</a>
+      <a href="{{ url_for('contacto') }}">Contacto</a>
+    </nav>
+  </div>
+
+  <!-- Barra de navegación grande -->
+  <div class="barra_navegacion">
+    <nav class="navegacion_principal">
+      <a href="{{ url_for('inicio') }}">Inicio</a>
+      <a href="{{ url_for('acerca') }}">Acerca de mí</a>
+      <a href="{{ url_for('mostrar_proyectos') }}">Proyectos</a>
+      <a href="{{ url_for('contacto') }}">Contacto</a>
+
+    </nav>
+    <div class="navegacion_redes">
+      <a href="https://wa.me/573118767007?text=Hola%20Johan" target="_blank"><i class="bi bi-whatsapp"></i></a>
+      <a href="https://facebook.com/@johan.alexander.fajardo.tami" target="_blank"><i class="bi bi-facebook"></i></a>
+      <a href="https://www.instagram.com/johanfajardo_22/" target="_blank"><i class="bi bi-instagram"></i></a>
+      <a href="https://tiktok.com/@johanfajardo_22" target="_blank"><i class="bi bi-tiktok"></i></a>
+    </div>
+  </div>
+
+  <!-- 📌 Contenido dinámico -->
+  {% block content %}{% endblock %}
+
+  <footer>
+    <p>Todos los derechos reservados - Johan Fajardo © 2025</p>
+    <p>
+      <a href="/login" class="admin-link">Panel de administrador</a>
+    </p>
+  </footer>
+
+
+  <script>
+    function toggleMenu() {
+      const menu = document.getElementById("menuLateral");
+      menu.classList.toggle("active");
+    }
+  </script>
+
+</body>
+
+</html>

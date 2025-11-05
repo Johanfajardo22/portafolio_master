@@ -1,0 +1,83 @@
+/* 🌙 Fondo general */
+body {
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+}
+
+/* 🧾 Contenedor del login */
+form {
+    background-color: rgba(255, 255, 255, 0.05);
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    width: 300px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* 📝 Título */
+h2 {
+    color: #e2e8f0;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+}
+
+/* 🔑 Inputs */
+input[type="text"],
+input[type="password"] {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid #38bdf8;
+    color: white;
+    padding: 10px;
+    border-radius: 8px;
+    outline: none;
+    margin-bottom: 1rem;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+input:focus {
+    border-color: #0ea5e9;
+    box-shadow: 0 0 8px #0ea5e9;
+}
+
+/* 🚪 Botón */
+button {
+    background: #0ea5e9;
+    color: white;
+    padding: 10px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background 0.3s ease;
+}
+
+button:hover {
+    background: #0284c7;
+}
+
+/* ⚠️ Mensaje */
+p {
+    color: #f87171;
+    text-align: center;
+    margin-top: 10px;
+    font-size: 14px;
+}
+
+/* ✨ Animación */
+form, h2 {
+    animation: aparecer 0.8s ease;
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}

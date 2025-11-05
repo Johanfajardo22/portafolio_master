@@ -1,0 +1,246 @@
+/* ======================================================= */
+/* ⚡ ADMIN DASHBOARD - ESTILO NEÓN PROFESIONAL */
+/* ======================================================= */
+
+:root {
+    /* Variables principales del tema Neón */
+    --color-primary: #00d9ff;  /* Azul neón */
+    --color-primary-dark: #009dcf;
+    --color-danger: #ff3c3c;
+    --color-success: #00ff99;
+    --color-bg-dark: #0a0f1c; /* Fondo principal muy oscuro */
+    --color-card-bg: rgba(255, 255, 255, 0.05); /* Fondo de tarjetas con transparencia */
+    --color-text: #ffffff;
+    --color-text-secondary: #bbb;
+    --color-border: rgba(0, 217, 255, 0.3); /* Borde suave neón */
+}
+
+/* ======= GENERAL ======= */
+body {
+    background: var(--color-bg-dark);
+    color: var(--color-text);
+    font-family: "Poppins", sans-serif;
+    margin: 0;
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: var(--color-primary);
+    transition: 0.3s;
+}
+
+a:hover {
+    color: var(--color-primary-dark);
+}
+
+/* ======= ENCABEZADO Y NAVEGACIÓN ======= */
+.admin-header {
+    background-color: rgba(16, 20, 31, 0.9); /* Un poco más de contraste que el fondo */
+    padding: 15px 0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.7);
+    border-bottom: 3px solid var(--color-primary);
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.admin-header h1 {
+    font-size: 1.8em;
+    margin: 0 0 10px 0;
+    color: var(--color-primary);
+    letter-spacing: 1px;
+}
+
+.admin-usuario {
+    font-size: 0.9em;
+    color: var(--color-text-secondary);
+    margin-bottom: 15px;
+}
+
+.main-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.main-nav a {
+    color: var(--color-text);
+    padding: 8px 15px;
+    border-radius: 6px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.95em;
+    transition: background-color 0.3s, color 0.3s, box-shadow 0.3s;
+}
+
+.main-nav a:hover {
+    background-color: var(--color-primary);
+    color: var(--color-bg-dark);
+    box-shadow: 0 0 10px var(--color-primary);
+}
+
+.main-nav .logout-btn {
+    background-color: var(--color-danger);
+    color: white;
+    font-weight: bold;
+}
+
+.main-nav .logout-btn:hover {
+    background-color: #c0392b;
+    box-shadow: 0 0 10px var(--color-danger);
+    color: white;
+}
+
+/* ======= SECCIÓN PRINCIPAL Y BIENVENIDA ======= */
+.admin-section {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.welcome-message {
+    padding: 25px;
+    background: var(--color-card-bg);
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(0, 217, 255, 0.2);
+    margin-bottom: 30px;
+    backdrop-filter: blur(5px);
+}
+
+.welcome-message h2 {
+    color: var(--color-primary);
+    margin-top: 0;
+    font-size: 1.6em;
+    text-align: center;
+}
+
+.welcome-message p {
+    text-align: center;
+    color: var(--color-text-secondary);
+}
+
+/* Centrado del mensaje de bienvenida (solicitado previamente) */
+.mensaje-bienvenida {
+    background-color: rgba(0, 217, 255, 0.1);
+    border-left: 4px solid var(--color-primary);
+    color: var(--color-primary);
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-size: 1.1em;
+    margin: 20px auto;
+    display: table;
+    animation: fadeIn 0.8s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+hr {
+    border: none;
+    border-top: 1px solid var(--color-border);
+    margin: 40px 0;
+}
+
+/* ======= TARJETAS DE RESUMEN ======= */
+.dashboard-summary {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.summary-card {
+    background: var(--color-card-bg);
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 0 15px rgba(0, 217, 255, 0.1);
+    border: 1px solid var(--color-border);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.summary-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 25px rgba(0, 217, 255, 0.4);
+}
+
+.summary-card h3 {
+    color: var(--color-primary);
+    border-bottom: 2px solid var(--color-border);
+    padding-bottom: 8px;
+    margin: 0 0 15px 0;
+    font-size: 1.4em;
+    text-align: left;
+}
+
+.summary-card p {
+    color: var(--color-text-secondary);
+    margin-bottom: 10px;
+}
+
+.count-number {
+    font-size: 3em;
+    font-weight: 700;
+    margin: 5px 0 20px 0;
+}
+
+/* Colores específicos para el conteo */
+.summary-card:nth-child(1) .count-number { color: var(--color-primary); }
+.summary-card:nth-child(2) .count-number { color: var(--color-danger); }
+.summary-card:nth-child(3) .count-number { color: var(--color-success); }
+
+
+/* Botón de acción dentro de la tarjeta */
+.btn-primary {
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+    text-align: center;
+    transition: all 0.3s;
+    margin-top: auto;
+    width: 100%;
+    color: var(--color-bg-dark) !important;
+}
+
+/* Colores de fondo de botón específicos */
+.summary-card:nth-child(1) .btn-primary { background-color: var(--color-primary); }
+.summary-card:nth-child(2) .btn-primary { background-color: var(--color-danger); color: var(--color-text) !important; }
+.summary-card:nth-child(3) .btn-primary { background-color: var(--color-success); }
+
+.btn-primary:hover {
+    box-shadow: 0 0 15px var(--color-primary);
+    transform: scale(1.03);
+}
+
+.summary-card:nth-child(2) .btn-primary:hover {
+    box-shadow: 0 0 15px var(--color-danger);
+}
+
+.summary-card:nth-child(3) .btn-primary:hover {
+    box-shadow: 0 0 15px var(--color-success);
+}
+
+
+/* ======= RESPONSIVE ======= */
+@media (max-width: 768px) {
+    .header-content {
+        padding: 0 15px;
+    }
+    .main-nav a {
+        margin: 5px 8px;
+        font-size: 0.9em;
+    }
+    .dashboard-summary {
+        grid-template-columns: 1fr;
+    }
+}

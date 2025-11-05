@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+
+{% block title %}Inicio{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+{% endblock %}
+
+{% block content %}
+<section class="contenedor_header">
+  <h1>Johan Fajardo</h1>
+  <span>Futuro Ingeniero y Empresario</span>
+  <div class="ubicacion_contacto">
+    <i class="bi bi-geo-alt-fill"></i>
+    <p class="ubicacion">Saravena - Arauca</p>
+    <a class="boton_contactar"
+      href="https://wa.me/573118767007?text=Hola%20Johan%2C%20vengo%20desde%20tu%20portafolio%20web" target="_blank">
+      Contactar
+    </a>
+  </div>
+</section>
+
+<!-- =============================== -->
+<!-- SECCIÓN DE HABILIDADES -->
+<!-- =============================== -->
+<section id="habilidades_page">
+  <h2 class="mayusculas">Mis Habilidades</h2>
+  <div class="contenedor-habilidades">
+    {% if habilidades %}
+    {% for h in habilidades %}
+    <div class="habilidad {{ h.clase }}">
+      <div class="icono">
+        <i class="{{ h.icono }} fa-3x" style="color: {{ h.color or '#00d9ff' }}"></i>
+
+      </div>
+      <h3>{{ h.titulo }}</h3>
+      <p>{{ h.descripcion }}</p>
+    </div>
+    {% endfor %}
+    {% else %}
+    <p>Aún no hay habilidades cargadas.</p>
+    {% endif %}
+  </div>
+</section>
+
+<!-- =============================== -->
+<!-- FORMULARIO SUSCRIPCIÓN -->
+<!-- =============================== -->
+<form class="suscribirse">
+  <label for="caja_email">Suscríbete</label>
+  <input type="email" id="caja_email" placeholder="Ingresa tu correo" required />
+  <input type="submit" value="Suscribirse" />
+</form>
+{% endblock %}

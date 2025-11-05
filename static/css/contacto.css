@@ -1,0 +1,258 @@
+/* Fuente principal */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&family=Montserrat+Alternates:wght@700&display=swap');
+
+body {
+    background: url('../img/fondo-de-pagina-personal.webp') no-repeat center center / cover;
+    background-attachment: fixed;
+    font-family: 'Roboto', sans-serif;
+    color: white;
+    margin: 0;
+    padding: 0;
+}
+
+/* Sombra oscura global */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Barra de navegación */
+.barra_navegacion {
+    display: flex;
+    justify-content: center;
+    background-color: #1f1f1f;
+    padding: 20px;
+    gap: 30px;
+    z-index: 2;
+}
+
+.barra_navegacion a {
+    color: white;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.barra_navegacion a:hover {
+    color: #00aaff;
+}
+
+/* Encabezado y nombre */
+.contenedor_header {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 100%;
+    padding: 60px 20px;
+}
+
+.contenedor_header h1 {
+    font-family: 'Montserrat Alternates', sans-serif;
+    font-size: 3rem;
+    color: white;
+    text-shadow: 0 0 15px rgba(0, 162, 255, 0.7);
+}
+
+/* Secciones generales */
+section {
+    position: relative;
+    z-index: 1;
+    padding: 60px 20px;
+    text-align: center;
+}
+
+section h2 {
+    font-size: 2rem;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    color: rgb(0, 162, 255);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+}
+
+/* === Sección de contacto con efecto glassmorphism === */
+.seccion-contacto {
+    max-width: 600px;
+    margin: 60px auto;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.6);
+    padding: 30px;
+    border-radius: 15px;
+}
+
+.seccion-contacto h2 {
+    color: #00d0ff;
+    text-shadow: 0 0 10px #00aaff;
+}
+
+.seccion-contacto label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+    color: #00d0ff;
+}
+
+.seccion-contacto input,
+.seccion-contacto textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 8px;
+    border: none;
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+    backdrop-filter: blur(4px);
+}
+
+.seccion-contacto input[type="submit"] {
+    margin-top: 20px;
+    background-color: #00d0ff;
+    color: black;
+    cursor: pointer;
+    font-weight: 600;
+    border-radius: 50px;
+    transition: 0.3s;
+}
+
+.seccion-contacto input[type="submit"]:hover {
+    background-color: #009dcf;
+    box-shadow: 0 0 15px #00aaff;
+}
+
+/* Botón contactar */
+.boton_contactar {
+    background-color: #4da6ff;
+    padding: 12px 30px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s, box-shadow 0.3s;
+}
+
+.boton_contactar:hover {
+    background: #1a73e8;
+    box-shadow: 0 0 20px #00aaff;
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #00aaff;
+    color: white;
+}
+
+/* Redes sociales */
+.redes-sociales {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.redes-sociales a {
+    color: white;
+    font-size: 1.5rem;
+    transition: 0.3s;
+}
+
+.redes-sociales a:hover {
+    color: #00d0ff;
+    transform: scale(1.2);
+}
+
+/* ===== Menú lateral móvil ===== */
+.hamburger {
+    display: none;
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    font-size: 2rem;
+    color: white;
+    cursor: pointer;
+    z-index: 1001;
+}
+
+.menu-lateral {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(20, 20, 40, 0.95);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    z-index: 1000;
+    transition: left 0.3s ease-in-out;
+}
+
+.menu-lateral.active {
+    left: 0;
+}
+
+.menu-lateral .navegacion_principal a {
+    font-size: 1.3rem;
+    text-transform: uppercase;
+    color: white;
+    font-family: monospace;
+    transition: 0.3s;
+}
+
+.menu-lateral .navegacion_principal a:hover {
+    color: #00d0ff;
+    transform: scale(1.2);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hamburger {
+        display: block;
+    }
+
+    .barra_navegacion {
+        display: none;
+    }
+}
+
+@media (min-width: 769px) {
+    .menu-lateral {
+        display: none !important;
+    }
+}
+
+
+
+.flash-container {
+  text-align: center;
+  margin-bottom: 15px;
+  transition: opacity 0.8s ease;
+}
+.flash-message {
+  background-color: rgba(0, 255, 128, 0.1);
+  color: #fff;
+  padding: 10px 15px;
+  border-radius: 8px;
+  display: inline-block;
+  box-shadow: 0 0 10px rgba(0, 255, 128, 0.3);
+}

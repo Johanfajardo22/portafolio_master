@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panel de Administración</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+<header class="admin-header">
+  <div class="header-content">
+    <h1><i class="fas fa-tools"></i> Panel de Administración</h1>
+    <p class="admin-usuario">👤 Usuario conectado: {{ session.get('usuario', 'Invitado') }}</p>
+
+    <nav class="main-nav">
+      <a href="{{ url_for('admin_proyectos') }}"><i class="fas fa-folder-open"></i> Proyectos</a>
+      <a href="{{ url_for('admin_acerca') }}"><i class="fas fa-user-circle"></i> Acerca de mí</a>
+      <a href="{{ url_for('admin_contactos') }}"><i class="fas fa-envelope"></i> Contactos</a>
+      <a href="{{ url_for('admin_habilidades') }}"><i class="fas fa-bolt"></i> Habilidades</a>
+      <a href="{{ url_for('admin_logout') }}" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Cerrar sesión</a>
+    </nav>
+  </div>
+  
+</header>
+
+<main class="admin-section">
+  <div class="welcome-message">
+    <h2>👋 ¡Bienvenido al Panel de Administración!</h2>
+  {% if session.get('usuario') %}
+  <p class="mensaje-bienvenida">✅ Bienvenido, {{ session['usuario'] }} 👋</p>
+{% endif %}
+    <p>Desde aquí puedes gestionar el contenido de tu portafolio. Utiliza la barra de navegación superior para acceder a las diferentes secciones.</p>
+  </div>
+  
+  <hr>
+
+  <div class="dashboard-summary">
+    <div class="summary-card">
+      <h3>Proyectos</h3>
+      <p>Total de proyectos subidos:</p>
+      <div class="count-number" style="color: var(--color-primary);">
+        {% if proyectos_count is defined %}{{ proyectos_count }}{% else %}N/A{% endif %}
+      </div>
+      <a href="{{ url_for('admin_proyectos') }}" class="btn-primary" style="width: auto; background-color: var(--color-primary); color: var(--color-bg-dark);">Administrar</a>
+    </div>
+
+    <div class="summary-card">
+      <h3>Mensajes</h3>
+      <p>Mensajes de contacto pendientes:</p>
+      <div class="count-number" style="color: var(--color-danger);">
+        {% if contactos_count is defined %}{{ contactos_count }}{% else %}N/A{% endif %}
+      </div>
+      <a href="{{ url_for('admin_contactos') }}" class="btn-primary" style="width: auto; background-color: var(--color-danger); color: var(--color-bg-dark);">Ver mensajes</a>
+    </div>
+
+    <div class="summary-card">
+      <h3>Habilidades</h3>
+      <p>Habilidades registradas:</p>
+      <div class="count-number" style="color: #4CAF50;">
+        {% if habilidades_count is defined %}{{ habilidades_count }}{% else %}N/A{% endif %}
+      </div>
+      <a href="{{ url_for('admin_habilidades') }}" class="btn-primary" style="width: auto; background-color: #4CAF50; color: var(--color-bg-dark);">Gestionar</a>
+    </div>
+  </div>
+
+
+</main>
+
+<style>
+
+</style>
+</body>
+</html>

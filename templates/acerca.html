@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Acerca de mí - Johan Fajardo{% endblock %}
+
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/acerca.css') }}">
+{% endblock %}
+
+{% block content %}
+<section id="acerca">
+  <div class="contenedor-acerca">
+    <h2>Acerca de mí</h2>
+    {% if usuario %}
+      <div class="acerca-contenido">
+        {% if usuario.foto %}
+          <div class="acerca-foto">
+            <img src="{{ url_for('static', filename=usuario.foto) }}" alt="Foto de {{ usuario.nombre }}">
+          </div>
+        {% endif %}
+        
+        <div class="acerca-texto">
+          <h3>{{ usuario.nombre }}</h3>
+          <p class="descripcion-principal">{{ usuario.descripcion }}</p>
+
+          {% if usuario.frase1 %}
+            <p class="frase"><em>"{{ usuario.frase1 }}"</em></p>
+          {% endif %}
+          {% if usuario.frase2 %}
+            <p class="frase"><em>"{{ usuario.frase2 }}"</em></p>
+          {% endif %}
+        </div>
+      </div>
+    {% else %}
+      <p class="no-info">No hay información disponible aún.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

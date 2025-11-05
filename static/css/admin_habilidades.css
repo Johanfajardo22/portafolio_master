@@ -1,0 +1,224 @@
+/* ==========================================
+   ADMIN HABILIDADES - ESTILO NEÓN PROFESIONAL
+   ========================================== */
+
+:root {
+    --color-primary: #00d9ff;  /* Azul neón */
+    --color-danger: #ff3c3c;
+    --color-success: #00ff99;
+    --color-bg-dark: #0a0f1c;
+    --color-card-bg: rgba(255, 255, 255, 0.05);
+    --color-text: #ffffff;
+}
+
+/* ======= GENERAL ======= */
+body {
+    background: var(--color-bg-dark);
+    color: var(--color-text);
+    font-family: "Poppins", sans-serif;
+    margin: 0;
+    padding: 40px 20px;
+}
+
+h2, h3 {
+    text-align: center;
+    color: var(--color-primary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* ======= BOTÓN VOLVER ======= */
+.volver-contenedor {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 25px;
+}
+
+.btn-volver {
+    background: transparent;
+    border: 2px solid var(--color-primary);
+    color: var(--color-primary);
+    padding: 10px 18px;
+    border-radius: 10px;
+    transition: 0.3s;
+    font-weight: 500;
+}
+
+.btn-volver:hover {
+    background: var(--color-primary);
+    color: #0a0f1c;
+    box-shadow: 0 0 15px var(--color-primary);
+}
+
+/* ======= FORMULARIO ======= */
+.admin-form {
+    max-width: 650px;
+    margin: 0 auto;
+    background: var(--color-card-bg);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(0, 217, 255, 0.2);
+    backdrop-filter: blur(8px);
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--color-primary);
+}
+
+input[type="text"],
+input[type="color"],
+textarea {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--color-text);
+    outline: none;
+    font-size: 15px;
+}
+
+textarea {
+    resize: none;
+}
+
+/* ======= BOTONES ======= */
+button,
+.btn-primary {
+    background: var(--color-primary);
+    border: none;
+    color: #0a0f1c;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover,
+.btn-primary:hover {
+    box-shadow: 0 0 15px var(--color-primary);
+    transform: scale(1.03);
+}
+
+.btn-danger {
+    background: var(--color-danger);
+    color: #fff;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-danger:hover {
+    background: #ff5e5e;
+    box-shadow: 0 0 10px var(--color-danger);
+}
+
+/* ======= VISTA PREVIA ======= */
+.vista-previa {
+    text-align: center;
+    margin: 25px 0;
+}
+
+.vista-previa i {
+    font-size: 3rem;
+    transition: 0.3s;
+}
+
+.vista-previa p {
+    margin-bottom: 10px;
+    color: var(--color-success);
+    font-weight: 600;
+}
+
+/* ======= LISTA DE HABILIDADES ======= */
+.lista-habilidades {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.card-habilidad {
+    background: var(--color-card-bg);
+    border: 1px solid rgba(0, 217, 255, 0.3);
+    border-radius: 15px;
+    padding: 15px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.card-habilidad:hover {
+    box-shadow: 0 0 15px rgba(0, 217, 255, 0.5);
+    transform: scale(1.03);
+}
+
+.icono-preview i {
+    font-size: 40px;
+    color: var(--color-primary);
+    margin-bottom: 10px;
+}
+
+.habilidad-info h5 {
+    margin: 10px 0 5px;
+    color: var(--color-primary);
+    font-size: 18px;
+}
+
+.habilidad-info p {
+    font-size: 14px;
+    color: #ccc;
+}
+
+.habilidad-acciones {
+    margin-top: 10px;
+    display: flex;
+    justify-content: space-around;
+}
+
+/* ======= MENSAJES ======= */
+.flash-container {
+    margin: 15px auto;
+    text-align: center;
+}
+
+.flash-message {
+    padding: 10px 15px;
+    margin: 5px auto;
+    border-radius: 8px;
+    width: fit-content;
+}
+
+.flash-success {
+    background: rgba(0, 255, 140, 0.2);
+    border: 1px solid var(--color-success);
+}
+
+.flash-danger {
+    background: rgba(255, 60, 60, 0.2);
+    border: 1px solid var(--color-danger);
+}
+
+/* ======= RESPONSIVE ======= */
+@media (max-width: 768px) {
+    .admin-form {
+        padding: 20px;
+    }
+
+    .lista-habilidades {
+        grid-template-columns: 1fr;
+    }
+}

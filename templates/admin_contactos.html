@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Contactos Recibidos</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin_contactos.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+<header class="admin-header">
+  <div class="header-content">
+    <h1><i class="fas fa-tools"></i> Panel de Administración</h1>
+    <nav class="main-nav">
+      <a href="{{ url_for('panel_admin') }}">🏠 Inicio</a>
+      <a href="{{ url_for('admin_proyectos') }}">💼 Proyectos</a>
+      <a href="{{ url_for('admin_acerca') }}">👤 Acerca</a>
+      <a href="{{ url_for('admin_habilidades') }}">⚡ Habilidades</a>
+      <a href="{{ url_for('admin_logout') }}" class="logout-btn">🚪 Cerrar sesión</a>
+    </nav>
+  </div>
+</header>
+
+<a href="{{ url_for('panel_admin') }}" class="btn-volver"><i class="fas fa-arrow-left"></i> Volver al Panel</a>
+
+<main class="admin-section">
+  <h2><i class="fas fa-inbox"></i> Mensajes recibidos</h2>
+
+  {% if contactos %}
+  <table class="tabla-contactos">
+    <thead>
+      <tr><th>ID</th><th>Nombre</th><th>Correo</th><th>Mensaje</th><th>Acción</th></tr>
+    </thead>
+    <tbody>
+      {% for m in contactos %}
+      <tr>
+        <td>{{ m.id }}</td>
+        <td>{{ m.nombre }}</td>
+        <td>{{ m.correo }}</td>
+        <td>{{ m.mensaje }}</td>
+        <td>
+            <a href="{{ url_for('eliminar_mensaje', id=m.id) }}" 
+               class="btn btn-danger" 
+               onclick="return confirm('¿Estás seguro de que deseas eliminar este mensaje de contacto?');">
+               Eliminar
+            </a>
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="empty-message">No hay mensajes aún.</p>
+  {% endif %}
+</main>
+</body>
+</html>

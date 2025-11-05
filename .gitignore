@@ -1,0 +1,49 @@
+# ============================
+# ARCHIVO .gitignore - Flask + PythonAnywhere
+# ============================
+
+# Entorno virtual
+venv/
+env/
+.venv/
+.python-version
+.proyecto/
+
+# Archivos de configuración privados
+.env
+*.env
+
+# Archivos temporales / compilados
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Archivos de base de datos locales
+*.sqlite3
+*.db
+
+# Archivos de log
+*.log
+
+# Configuración de IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Archivos generados por PythonAnywhere o Git
+*.bak
+*.tmp
+*.pid
+
+# Archivos del sistema operativo
+desktop.ini
+
+# Archivos de caché o backup
+.cache/
+*.old

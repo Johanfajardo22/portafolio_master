@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<!--{% block title %}Administrar Habilidades{% endblock %} -->
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/admin_habilidades.css') }}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+{% endblock %}
+
+{% block content %}
+<main class="admin-section">
+  <h2><i class="fa-solid fa-bolt"></i> Administrar Habilidades</h2>
+
+  <!-- 🔙 BOTÓN DE VOLVER -->
+  <div class="volver-contenedor">
+    <a href="{{ url_for('panel_admin') }}" class="btn-volver">
+      <i class="fa-solid fa-arrow-left"></i> Volver al Panel Principal
+    </a>
+  </div>
+
+  <!-- Mensajes flash -->
+  {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+  <div class="flash-container">
+    {% for category, message in messages %}
+    <div class="flash-message flash-{{ category }}">{{ message }}</div>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% endwith %}
+
+  <!-- Formulario -->
+  <form method="POST" class="admin-form">
+
+    <div class="form-group">
+      <label for="titulo">Título de la habilidad</label>
+      <input type="text" id="titulo" name="titulo" value="{{ request.form.titulo or '' }}" required>
+    </div>
+
+    <div class="form-group">
+      <label for="descripcion">Descripción</label>
+      <textarea id="descripcion" name="descripcion" rows="3" required>{{ request.form.descripcion or '' }}</textarea>
+    </div>
+
+    <div class="form-group">
+      <label for="clase">Clase para Color Neón (Ej: html, css, javascript, python)</label>
+      <input type="text" id="clase" name="clase" value="{{ request.form.clase or '' }}" required>
+    </div>
+
+    <div class="form-group">
+      <label for="icono">Clase del ícono (Font Awesome)</label>
+      <input type="text" id="icono" name="icono" value="{{ request.form.icono or '' }}"
+        placeholder="Ejemplo: fa-brands fa-python" required>
+      <small class="form-text">
+        Puedes buscar íconos en <a href="https://fontawesome.com/icons" target="_blank">fontawesome.com/icons</a>
+      </small>
+    </div>
+
+    <div class="form-group">
+      <label for="color">Color del ícono</label>
+      <input type="color" id="color" name="color" value="{{ request.form.color or '#00d9ff' }}">
+    </div>
+
+    <!-- Vista previa -->
+    <div class="vista-previa">
+      <p>Vista previa del ícono:</p>
+      <i id="preview-icon" class="fa-solid fa-circle-question fa-3x" style="color: #00d9ff;"></i>
+    </div>
+
+    <button type="submit" class="btn-primary">💾 Guardar Habilidad</button>
+  </form>
+
+  <hr class="admin-hr">
+
+  <!-- Lista de habilidades -->
+  <h3 class="lista-titulo">Habilidades guardadas</h3>
+  <div class="lista-habilidades">
+    {% for h in habilidades %}
+    <div class="card-habilidad card-{{ h.clase }}">
+      <div class="icono-preview">
+        <!-- 🎨 Ícono con color dinámico -->
+        <i class="{{ h.icono }} fa-2x" style="color: {{ h.color or '#00d9ff' }}"></i>
+      </div>
+      <div class="habilidad-info">
+        <h5>{{ h.titulo }}</h5>
+        <p>{{ h.descripcion }}</p>
+      </div>
+      <div class="habilidad-acciones">
+        <a href="{{ url_for('editar_habilidad', id=h.id) }}" class="btn-editar">
+          <i class="fa fa-edit"></i> Editar
+        </a>
+        <form method="POST" action="{{ url_for('eliminar_habilidad', id=h.id) }}">
+          <button type="submit" class="btn-danger"><i class="fa fa-trash"></i> Eliminar</button>
+        </form>
+      </div>
+    </div>
+    {% endfor %}
+    {% if not habilidades %}
+    <p class="no-data">No hay habilidades cargadas.</p>
+    {% endif %}
+  </div>
+</main>
+
+<!-- 🔄 Script: vista previa en tiempo real -->
+<script>
+const inputIcon = document.getElementById("icono");
+const inputColor = document.getElementById("color");
+const preview = document.getElementById("preview-icon");
+
+function updatePreview() {
+  const iconClass = inputIcon.value.trim() || "fa-solid fa-circle-question";
+  const colorValue = inputColor.value || "#00d9ff";
+  preview.className = iconClass + " fa-3x";
+  preview.style.color = colorValue;
+}
+
+inputIcon.addEventListener("input", updatePreview);
+inputColor.addEventListener("input", updatePreview);
+</script>
+
+{% endblock %}
+</html>

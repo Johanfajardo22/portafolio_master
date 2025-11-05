@@ -1,0 +1,163 @@
+
+
+
+/* =============================== */
+/* ESTILOS ESPECÍFICOS PARA editar_habilidad.html */
+/* =============================== */
+
+/* Variables (Asegúrate que coincidan con las de admin.css) */
+:root {
+    --color-primary: #00d9ff; /* Cian Neón */
+    --color-bg-dark: #121212;
+    --color-card-bg: #1e1e1e;
+    --color-border: #333;
+    --color-text-light: #f0f0f0;
+    --color-text-secondary: #bbb;
+    --color-success: #2ecc71;
+}
+
+/* --- Contenedor Principal (Formulario y Preview lado a lado) --- */
+.edit-container {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 0 20px;
+    display: flex; 
+    gap: 40px; 
+    align-items: flex-start; /* Alinea arriba */
+}
+
+/* --- Título de la Sección --- */
+.admin-section h2 {
+    color: var(--color-primary);
+    font-size: 2rem;
+    text-align: center;
+    border-bottom: 2px solid var(--color-border);
+    padding-bottom: 15px;
+    max-width: 600px;
+    margin: 30px auto;
+}
+
+/* --- Formulario de Edición (Columna Izquierda) --- */
+.edit-form {
+    flex: 1; /* Ocupa la mitad del espacio */
+    background-color: var(--color-card-bg);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+    border: 1px solid var(--color-border);
+}
+
+.edit-form label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    color: var(--color-text-light);
+    font-weight: bold;
+}
+
+.edit-form input[type="text"],
+.edit-form textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-bg-dark);
+    color: var(--color-text-light);
+    font-size: 1rem;
+}
+
+.edit-form button {
+    display: block;
+    width: 100%;
+    margin-top: 30px;
+    padding: 12px 25px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    background-color: var(--color-success); /* Usamos verde para guardar */
+    color: white;
+    text-transform: uppercase;
+    transition: background-color 0.3s ease;
+}
+.edit-form button:hover {
+    background-color: #27ae60;
+}
+
+/* --- Vista Previa (Columna Derecha) --- */
+.vista-previa {
+    flex: 1; /* Ocupa la otra mitad del espacio */
+    padding: 20px;
+    border-radius: 12px;
+    background-color: var(--color-card-bg);
+    border: 1px solid var(--color-border);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+}
+
+.vista-previa h3 {
+    color: var(--color-primary);
+    border-bottom: 2px solid var(--color-border);
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+    text-align: center;
+}
+
+/* =============================== */
+/* ESTILO GLASSMORHISM NEÓN PARA EL PREVIEW */
+/* (Copia del estilo de tu portafolio público) */
+/* =============================== */
+
+.habilidad-preview {
+    padding: 30px;
+    border-radius: 15px;
+    
+    /* Efecto Glassmorphism */
+    background-color: rgba(255, 255, 255, 0.05); 
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    
+    /* Color Neón: Usa una variable CSS personalizada */
+    box-shadow: 0 0 15px var(--card-neon-color, var(--color-primary)); 
+    text-align: center;
+    color: var(--color-text-light);
+    --card-neon-color: var(--color-primary); /* Valor por defecto */
+}
+
+.habilidad-preview .icono-preview i {
+    font-size: 4rem;
+    color: var(--card-neon-color);
+    text-shadow: 0 0 15px var(--card-neon-color), 0 0 25px var(--card-neon-color);
+    margin-bottom: 15px;
+    display: block;
+}
+
+.habilidad-preview h4 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    color: white; /* El texto del título es blanco en el preview */
+}
+
+.habilidad-preview p {
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: #ccc;
+}
+
+/* Clases de color para la preview (deben coincidir con el campo 'clase') */
+.habilidad-preview.html { --card-neon-color: red; } /* Coincide con index.css */
+.habilidad-preview.css { --card-neon-color: blue; } /* Coincide con index.css */
+.habilidad-preview.python { --card-neon-color: limegreen; } /* Coincide con index.css */
+.habilidad-preview.javascript { --card-neon-color: #f7df1e; } /* Amarillo/Neón */
+
+
+/* Responsive */
+@media (max-width: 768px) {
+    .edit-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+}
+
+

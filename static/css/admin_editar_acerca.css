@@ -1,0 +1,151 @@
+    /* Estilos globales y variables (asumo que existen) */
+    /* ... */
+
+    .admin-edit-acerca {
+        /* Contenedor principal para el título y el formulario */
+        margin: 30px auto;
+        max-width: 700px;
+    }
+
+    .admin-edit-acerca h2 {
+        color: var(--color-text-light, #f0f0f0); /* Ajusta si es necesario */
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .form-editar-acerca {
+        background-color: var(--color-card-dark, #1c1c1c);
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .form-group label {
+        color: var(--color-primary, #00bcd4);
+        font-weight: 600;
+        margin-bottom: 8px;
+        display: flex; /* Para alinear el ícono con el texto */
+        align-items: center;
+        gap: 5px;
+    }
+
+    .form-group input:not([type="file"]),
+    .form-group textarea {
+        padding: 12px; /* Un poco más de padding */
+        border: 1px solid #333; /* Un borde sutil para mejor definición */
+        border-radius: 6px;
+        background: #1b1b1b;
+        color: white;
+        font-size: 1rem;
+        transition: border-color 0.3s;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus {
+        outline: none;
+        border-color: var(--color-primary, #00bcd4); /* Resaltar al enfocar */
+        box-shadow: 0 0 5px rgba(0,188,212,0.6);
+    }
+
+    .form-group textarea {
+        resize: vertical;
+        min-height: 120px;
+    }
+
+    /* Estilos para el fieldset de frases */
+    .form-editar-acerca fieldset {
+        border: 1px solid #333;
+        padding: 15px;
+        border-radius: 8px;
+        margin-bottom: 10px;
+    }
+
+    .form-editar-acerca fieldset legend {
+        color: #f0f0f0;
+        font-weight: 600;
+        padding: 0 10px;
+    }
+    
+    .input-pair {
+        margin-top: 10px;
+    }
+
+    .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0,0,0,0);
+        border: 0;
+    }
+    /* Fin fieldset */
+
+    .preview-container {
+        margin-top: 15px;
+        text-align: center;
+    }
+
+    .preview-container p {
+        color: #ccc;
+        margin-bottom: 10px;
+        font-style: italic;
+    }
+
+    .preview-foto {
+        width: 120px; /* Usar 'width' en lugar de 'max-width' */
+        height: 120px; /* Para asegurar que sea un círculo perfecto */
+        object-fit: cover; /* Para evitar distorsión */
+        border-radius: 50%;
+        border: 4px solid var(--color-primary, #00bcd4);
+        box-shadow: 0 0 15px rgba(0,188,212,0.6);
+    }
+
+    .form-actions {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-top: 30px;
+    }
+
+    .btn,
+    .btn-primary,
+    .btn-secondary {
+        padding: 10px 20px;
+        border-radius: 6px;
+        text-decoration: none;
+        font-weight: bold;
+        cursor: pointer;
+        border: none;
+        transition: 0.3s ease;
+    }
+
+    .btn-primary {
+        background-color: var(--color-primary, #00bcd4);
+        color: #111;
+    }
+
+    .btn-primary:hover {
+        background-color: #00e5ff;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 10px rgba(0,188,212,0.4);
+    }
+
+    .btn-secondary {
+        background-color: #333;
+        color: #eee;
+    }
+
+    .btn-secondary:hover {
+        background-color: #444;
+        transform: translateY(-2px);
+    }

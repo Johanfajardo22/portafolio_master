@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Administrar - Acerca de mí{% endblock %}</title> 
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/admin_acerca.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  {% block head_extra %}{% endblock %} </head>
+
+<body>
+  <header class="admin-header">
+    <div class="header-content">
+      <h1><i class="fas fa-tools"></i> Panel de Administración</h1>
+      <nav class="main-nav">
+        <a href="{{ url_for('panel_admin') }}">🏠 Inicio</a>
+        <a href="{{ url_for('admin_proyectos') }}">💼 Proyectos</a>
+        <a href="{{ url_for('admin_contactos') }}">📩 Contactos</a>
+        <a href="{{ url_for('admin_habilidades') }}">⚡ Habilidades</a>
+        <a href="{{ url_for('admin_logout') }}" class="logout-btn">🚪 Cerrar sesión</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="volver-panel">
+    <a href="{{ url_for('panel_admin') }}"><i class="fas fa-arrow-left"></i> Volver al Panel</a>
+  </div>
+
+  <main class="admin-section">
+    {% block content %}  <h2><i class="fa-solid fa-user-circle"></i> Información de “Acerca de mí”</h2>
+
+    {% if acerca %}
+    <div class="card-acerca">
+      <div class="foto-perfil">
+        {% if acerca.foto %}
+        <img src="{{ url_for('static', filename=acerca.foto) }}" alt="Foto de {{ acerca.nombre }}">
+        {% else %}
+        <div class="foto-placeholder"><i class="fa-solid fa-user"></i></div>
+        {% endif %}
+      </div>
+
+      <div class="info-perfil">
+        <h3>{{ acerca.nombre }}</h3>
+        <p class="descripcion">{{ acerca.descripcion }}</p>
+
+        {% if acerca.frase1 %}
+        <blockquote>“{{ acerca.frase1 }}”</blockquote>
+        {% endif %}
+        {% if acerca.frase2 %}
+        <blockquote>“{{ acerca.frase2 }}”</blockquote>
+        {% endif %}
+
+        <div class="acciones">
+          <a href="{{ url_for('admin_editar_acerca') }}" class="btn-editar">
+            <i class="fa-solid fa-pen-to-square"></i> Editar información
+          </a>
+        </div>
+      </div>
+    </div>
+
+    {% else %}
+    <div class="no-info">
+      <p>No hay información guardada aún.</p>
+      <a href="{{ url_for('admin_editar_acerca') }}" class="btn-primary">
+        <i class="fa-solid fa-plus"></i> Agregar información
+      </a>
+    </div>
+    {% endif %}
+    {% endblock content %}
+  </main>
+
+
+</body>
+
+</html>

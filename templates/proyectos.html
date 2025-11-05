@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Proyectos{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/proyectos.css') }}">
+{% endblock %}
+
+{% block content %}
+<section id="proyectos">
+  <div class="contenedor-proyectos">
+    <h2> Mis Proyectos</h2>
+    <p class="descripcion">
+      Aquí puedes ver algunos de los proyectos que he desarrollado.
+      Cada uno representa un paso más en mi aprendizaje y crecimiento profesional.
+    </p>
+
+    {% if proyectos %}
+    <div class="proyectos-grid">
+      {% for p in proyectos %}
+      <div class="proyecto-card">
+        {% if p.imagen %}
+        <div class="proyecto-thumb">
+          <img src="{{ url_for('static', filename=p.imagen) }}" alt="Imagen de {{ p.titulo }}">
+        </div>
+        {% endif %}
+        <div class="proyecto-body">
+          <h3>{{ p.titulo }}</h3>
+          <p>{{ p.descripcion }}</p>
+          {% if p.link %}
+          <a href="{{ p.link }}" target="_blank" class="btn-ver">Ver proyecto</a>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="no-proyectos">⚠️ Aún no hay proyectos disponibles.</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

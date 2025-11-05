@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Contacto{% endblock %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/contacto.css') }}">
+{% endblock %}
+
+{% block content %}
+<section id="contacto" class="seccion-contacto">
+  <h2>Contáctame</h2>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="flash-container">
+      {% for category, message in messages %}
+        <div class="flash-message {{ category }}">{{ message }}</div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+
+
+  <!-- Formulario -->
+  <form method="POST" action="{{ url_for('contacto') }}">
+    <label for="nombre">Nombre completo</label>
+    <input type="text" id="nombre" name="nombre" required>
+
+    <label for="correo">Correo electrónico</label>
+    <input type="email" id="correo" name="correo" required>
+
+    <label for="telefono">Teléfono</label>
+    <input type="tel" id="telefono" name="telefono">
+
+    <label for="mensaje">Tu mensaje</label>
+    <textarea id="mensaje" name="mensaje" required></textarea>
+
+    <input type="submit" value="Enviar">
+  </form>
+
+  <script>
+  // Espera 3 segundos (3000 ms) y luego oculta el mensaje
+  setTimeout(() => {
+    const flash = document.querySelector('.flash-container');
+    if (flash) {
+      flash.style.transition = 'opacity 0.8s ease';
+      flash.style.opacity = '0';
+      setTimeout(() => flash.remove(), 800);
+    }
+  }, 3000);
+</script>
+
+</section>
+{% endblock %}

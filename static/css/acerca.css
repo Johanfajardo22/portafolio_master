@@ -1,0 +1,153 @@
+/* --------------------------------- */
+/* 1. Contenedor Principal */
+/* --------------------------------- */
+#acerca {
+    padding: 80px 0;
+    background-color: rgba(0, 0, 0, 0.137);
+    
+}
+
+.contenedor-acerca {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+    text-align: center;
+    text-shadow: none;
+}
+
+/* --------------------------------- */
+/* 2. EFECTO DE TEXTO BRILLANTE */
+/* --------------------------------- */
+
+.contenedor-acerca h2 {
+    /* Título: Acerca de mí */
+    color: white;
+    font-size: 2.8rem;
+    margin-bottom: 40px;
+    text-shadow: none;
+}
+
+.acerca-texto p {
+    color: #ccc;
+    line-height: 1.7;
+    margin-bottom: 15px;
+    text-shadow: none;
+}
+
+.acerca-texto .descripcion-principal {
+    /* 🟢 DESCRIPCIÓN BRILLANTE */
+    color: white;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    text-shadow: none;
+}
+
+/* --------------------------------- */
+/* 3. Diseño de Contenido (Texto + Foto) */
+/* --------------------------------- */
+.acerca-contenido {
+    display: flex;
+    flex-wrap: wrap; 
+    gap: 40px;
+    align-items: flex-start;
+    text-align: left;
+}
+
+.acerca-texto {
+    flex: 2;
+    min-width: 300px;
+}
+
+.acerca-texto h3 {
+    color: white;
+    font-size: 2rem;
+    margin-top: 0;
+    border-bottom: 2px solid var(--color-primary, #00d9ff);
+    padding-bottom: 5px;
+}
+
+.acerca-texto .frase {
+    color: var(--color-primary, #00d9ff);
+    font-style: italic;
+    font-size: 1.1rem;
+    border-left: 4px solid #00d9ff;
+    padding-left: 15px;
+    margin-top: 25px;
+}
+
+
+/* --------------------------------- */
+/* 4. Estilos de la Foto de Perfil */
+/* --------------------------------- */
+.acerca-foto {
+    flex: 1;
+    min-width: 200px;
+    max-width: 300px; 
+    margin: 0 auto; 
+    border-radius: 50%; /* Foto circular */
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(0, 217, 255, 0.4); 
+    border: 5px solid #00d9ff; 
+    aspect-ratio: 1 / 1; 
+}
+
+.acerca-foto img {
+    width: 100%;
+    height: 100%; 
+    display: block;
+    object-fit: cover; 
+}
+
+/* --------------------------------- */
+/* 5. Adaptación a Móviles */
+/* --------------------------------- */
+@media (max-width: 768px) {
+    .acerca-contenido {
+        flex-direction: column; 
+        align-items: center;
+        text-align: center;
+    }
+    
+    .acerca-foto {
+        max-width: 250px;
+        margin-bottom: 30px;
+    }
+
+    .acerca-texto {
+        min-width: unset;
+    }
+
+    .acerca-texto h3 {
+        text-align: center;
+        border-bottom: none; 
+        padding-bottom: 0;
+    }
+}
+
+
+
+
+
+
+.editar-acerca {
+  text-align: right;
+  margin-bottom: 20px;
+}
+
+.btn-editar-acerca {
+  background-color: #00d9ff;
+  color: #0a0a0a;
+  padding: 10px 18px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  box-shadow: 0 0 8px rgba(0, 217, 255, 0.5);
+  transition: all 0.3s ease;
+}
+
+.btn-editar-acerca:hover {
+  background-color: #00aacc;
+  box-shadow: 0 0 15px rgba(0, 217, 255, 0.8);
+  transform: scale(1.05);
+}

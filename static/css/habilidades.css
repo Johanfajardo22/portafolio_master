@@ -1,0 +1,117 @@
+/* 🎨 Estilos refinados para la sección de habilidades */
+:root {
+  --color-neon: #00d9ff;
+  --color-bg-dark: #0a0a0a00;
+  --color-text: #ffffff;
+}
+
+/* Contenedor principal */
+.contenedor-habilidades {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+  justify-items: center;
+  padding: 2rem 3rem;
+  background: transparent; /* 🔹 Fondo limpio */
+}
+
+/* Tarjeta individual */
+.habilidad {
+  text-align: center;
+  padding: 1.2rem;
+  border-radius: 1.2rem;
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.06); /* 🔹 efecto vidrio */
+  box-shadow: 0 0 10px rgba(0, 217, 255, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  max-width: 230px;
+  border: 1px solid rgba(0, 217, 255, 0.25);
+}
+
+/* Ícono */
+.habilidad i {
+  font-size: 3rem;
+  margin-bottom: 0.8rem;
+  transition: transform 0.3s ease, text-shadow 0.3s ease;
+}
+
+/* Hover */
+.habilidad:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 15px rgba(0, 217, 255, 0.5);
+}
+.habilidad:hover i {
+  transform: scale(1.1);
+  text-shadow: 0 0 20px rgba(0, 217, 255, 0.7);
+}
+
+/* Colores específicos por tipo */
+.habilidad.html i {
+  color: #ff4000;
+  text-shadow: 0 0 12px #e44d26;
+}
+
+.habilidad.css i {
+  color: #2965f1;
+  text-shadow: 0 0 12px #2965f1;
+}
+
+.habilidad.js i {
+  color: #f7df1e;
+  text-shadow: 0 0 12px #f7df1e;
+}
+
+.habilidad.python i {
+  color: #3776ab;
+  text-shadow: 0 0 12px #3776ab;
+}
+
+/* Texto */
+.habilidad h3 {
+  color: var(--color-text);
+  margin-bottom: 0.4rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+
+.habilidad p {
+  color: #d6d6d6;
+  font-size: 0.9rem;
+  line-height: 1.3rem;
+}
+
+/* Título de la sección */
+.mayusculas {
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--color-text);
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  font-size: 1.4rem;
+  text-shadow: 0 0 10px rgba(0, 217, 255, 0.5);
+}
+
+
+/* ===================================== */
+/* ✨ EFECTO DE BRILLO EN LOS ÍCONOS DE HABILIDADES */
+/* ===================================== */
+
+.habilidad i {
+  font-size: 3rem;
+  transition: transform 0.3s ease, filter 0.3s ease, text-shadow 0.4s ease;
+  animation: glow 3s ease-in-out infinite;
+}
+
+/* 🔹 Brillo constante animado */
+@keyframes glow {
+  0% { text-shadow: 0 0 5px currentColor, 0 0 10px currentColor; }
+  50% { text-shadow: 0 0 20px currentColor, 0 0 40px currentColor; }
+  100% { text-shadow: 0 0 5px currentColor, 0 0 10px currentColor; }
+}
+
+/* 🔹 Brillo fuerte al pasar el mouse */
+.habilidad:hover i {
+  transform: scale(1.2);
+  filter: drop-shadow(0 0 10px currentColor) drop-shadow(0 0 25px currentColor);
+}

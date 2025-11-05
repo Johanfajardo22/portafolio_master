@@ -1,0 +1,382 @@
+/* ======================================================= */
+/* 💼 ADMIN PROYECTOS - ESTILO NEÓN PROFESIONAL */
+/* ======================================================= */
+
+:root {
+    /* Variables principales del tema Neón */
+    --color-primary: #00d9ff;  /* Azul neón */
+    --color-primary-dark: #009dcf;
+    --color-danger: #ff3c3c;
+    --color-success: #00ff99;
+    --color-bg-dark: #0a0f1c; /* Fondo principal muy oscuro */
+    --color-card-bg: rgba(255, 255, 255, 0.05); /* Fondo de tarjetas con transparencia */
+    --color-text: #ffffff;
+    --color-text-secondary: #bbb;
+    --color-border: rgba(0, 217, 255, 0.3); /* Borde suave neón */
+}
+
+/* ======= GENERAL ======= */
+body {
+    background: var(--color-bg-dark);
+    color: var(--color-text);
+    font-family: "Poppins", sans-serif;
+    margin: 0;
+    min-height: 100vh;
+}
+
+a {
+    text-decoration: none;
+    color: var(--color-primary);
+    transition: 0.3s;
+}
+
+a:hover {
+    color: var(--color-primary-dark);
+}
+
+/* ======= ENCABEZADO Y NAVEGACIÓN ======= */
+.admin-header {
+    background-color: rgba(16, 20, 31, 0.9);
+    padding: 15px 0;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.7);
+    border-bottom: 3px solid var(--color-primary);
+}
+
+.header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.admin-header h1 {
+    font-size: 1.5rem;
+    color: var(--color-primary);
+    letter-spacing: 1px;
+}
+
+.main-nav a {
+    color: var(--color-text);
+    margin-left: 20px;
+    padding: 5px 10px;
+    border-radius: 6px;
+    transition: 0.3s;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.main-nav a:hover {
+    background-color: var(--color-primary);
+    color: var(--color-bg-dark);
+    box-shadow: 0 0 10px var(--color-primary);
+}
+
+.main-nav .logout-btn {
+    background-color: var(--color-danger);
+    color: white;
+    font-weight: bold;
+}
+
+.main-nav .logout-btn:hover {
+    background-color: #c0392b;
+    box-shadow: 0 0 10px var(--color-danger);
+}
+
+
+/* ======= BOTÓN VOLVER ======= */
+.btn-volver {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 25px 0 25px 40px;
+    background: transparent;
+    border: 2px solid var(--color-primary);
+    color: var(--color-primary);
+    padding: 10px 18px;
+    border-radius: 10px;
+    transition: 0.3s;
+    font-weight: 500;
+}
+
+.btn-volver:hover {
+    background: var(--color-primary);
+    color: #0a0f1c;
+    box-shadow: 0 0 15px var(--color-primary);
+}
+
+/* ======= SECCIÓN PRINCIPAL Y TÍTULO ======= */
+.admin-section {
+    max-width: 1200px;
+    margin: 0 auto 50px auto;
+    padding: 0 20px;
+}
+
+.admin-section h2 {
+    font-size: 2rem;
+    margin-bottom: 30px;
+    color: var(--color-primary);
+    text-align: center;
+    border-bottom: 2px solid var(--color-border);
+    padding-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid var(--color-border);
+    margin: 40px 0;
+}
+
+/* ======= FORMULARIO DE AGREGAR PROYECTO ======= */
+.form-proyecto {
+    max-width: 650px;
+    margin: 0 auto;
+    background: var(--color-card-bg);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(0, 217, 255, 0.2);
+    backdrop-filter: blur(8px);
+    border: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-proyecto input[type="text"],
+.form-proyecto textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: none;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--color-text);
+    outline: none;
+    font-size: 1rem;
+    transition: border 0.3s, box-shadow 0.3s;
+}
+
+.form-proyecto input[type="text"]:focus,
+.form-proyecto textarea:focus {
+    border: 1px solid var(--color-primary);
+    box-shadow: 0 0 8px rgba(0, 217, 255, 0.5);
+}
+
+.file-label {
+    display: flex;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 10px 15px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    font-weight: 500;
+    border: 1px dashed rgba(255, 255, 255, 0.15);
+}
+
+.file-label:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.file-label input[type="file"] {
+    display: none;
+}
+
+.file-label i {
+    margin-right: 10px;
+    color: var(--color-success); /* Usamos verde para la subida */
+}
+
+#file-name {
+    font-style: italic;
+    color: var(--color-text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 60%;
+}
+
+.preview {
+    max-width: 250px;
+    height: auto;
+    border-radius: 10px;
+    border: 3px solid var(--color-primary);
+    box-shadow: 0 0 15px var(--color-primary);
+    align-self: center;
+}
+
+.btn-agregar {
+    background: var(--color-primary);
+    border: none;
+    color: #0a0f1c;
+    padding: 12px 25px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    text-transform: uppercase;
+}
+
+.btn-agregar:hover {
+    box-shadow: 0 0 15px var(--color-primary);
+    transform: scale(1.03);
+}
+
+/* ======= LISTA Y TARJETAS DE PROYECTOS ======= */
+.lista-proyectos {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.card-proyecto {
+    background: var(--color-card-bg);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(0, 217, 255, 0.1);
+    border: 1px solid var(--color-border);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-proyecto:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 25px rgba(0, 217, 255, 0.4);
+}
+
+.proyecto-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 15px;
+    gap: 15px;
+}
+
+.card-proyecto h3 {
+    font-size: 1.4rem;
+    color: var(--color-primary);
+    margin: 0;
+    flex-grow: 1;
+    text-align: left;
+}
+
+.card-proyecto img {
+    max-width: 100px;
+    height: auto;
+    border-radius: 8px;
+    border: 2px solid var(--color-border);
+    object-fit: cover;
+}
+
+.descripcion {
+    font-size: 0.95rem;
+    color: var(--color-text-secondary);
+    margin-bottom: 15px;
+}
+
+.enlace a {
+    font-weight: 500;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.acciones {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+    justify-content: flex-end;
+}
+
+/* Botones dentro de las tarjetas */
+.btn-secondary {
+    background: transparent;
+    color: var(--color-success); /* Verde neón para Editar */
+    padding: 8px 15px;
+    border-radius: 8px;
+    border: 1px solid var(--color-success);
+    transition: 0.3s;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.btn-secondary:hover {
+    background: var(--color-success);
+    color: var(--color-bg-dark);
+    box-shadow: 0 0 10px var(--color-success);
+}
+
+.btn-danger {
+    background: var(--color-danger);
+    color: white;
+    padding: 8px 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.btn-danger:hover {
+    background: #c0392b;
+    box-shadow: 0 0 10px var(--color-danger);
+}
+
+
+/* ======= MEDIA QUERIES (RESPONSIVE) ======= */
+
+@media (max-width: 768px) {
+    .header-content {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+
+    .main-nav {
+        justify-content: center;
+    }
+
+    .main-nav a {
+        margin: 5px 8px;
+        font-size: 0.9em;
+    }
+
+    .btn-volver {
+        margin: 20px auto 0;
+        display: flex;
+        width: fit-content;
+    }
+
+    .admin-section h2 {
+        font-size: 1.6rem;
+    }
+
+    .form-proyecto {
+        padding: 20px;
+    }
+
+    .lista-proyectos {
+        grid-template-columns: 1fr;
+    }
+
+    .card-proyecto {
+        padding: 20px;
+    }
+
+    .card-proyecto img {
+        max-width: 80px;
+    }
+
+    .acciones {
+        justify-content: space-around;
+    }
+}

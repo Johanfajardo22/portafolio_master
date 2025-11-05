@@ -1,0 +1,179 @@
+/* ======================================================= */
+/* ✏️ ADMIN: EDITAR ACERCA DE MÍ (FORMULARIO) */
+/* ======================================================= */
+.admin-edit-acerca {
+    /* Contenedor principal para el título y el formulario */
+    margin: 30px auto;
+    max-width: 750px; 
+    padding: 0 20px;
+}
+
+.admin-edit-acerca h2 {
+    color: var(--color-primary); 
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 2em;
+}
+
+.form-editar-acerca {
+    background-color: var(--color-card-dark);
+    padding: 40px; 
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+    gap: 25px; 
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    color: var(--color-primary);
+    font-weight: 600;
+    margin-bottom: 8px;
+    display: flex; 
+    align-items: center;
+    gap: 8px; 
+    font-size: 1.05em;
+}
+
+/* INPUTS y TEXTAREAS - Reutilizando estilos de admin.css donde sea posible */
+.form-editar-acerca input:not([type="file"]):not([type="checkbox"]):not([type="radio"]),
+.form-editar-acerca textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    background-color: var(--color-input-bg);
+    color: var(--color-text-light);
+    transition: border-color 0.3s, box-shadow 0.3s;
+    resize: vertical;
+}
+
+.form-editar-acerca input:focus,
+.form-editar-acerca textarea:focus {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 8px rgba(0, 188, 212, 0.8);
+    outline: none;
+}
+
+/* Estilos para el fieldset de frases */
+.form-editar-acerca fieldset {
+    border: 1px solid var(--color-border);
+    padding: 20px;
+    border-radius: 8px;
+    margin-top: 10px;
+    background-color: var(--color-card-hover);
+}
+
+.form-editar-acerca legend {
+    color: var(--color-secondary);
+    font-weight: bold;
+    padding: 0 10px;
+    margin-left: -10px; 
+    background-color: var(--color-card-dark);
+    border-radius: 4px;
+}
+
+.input-pair {
+    margin-bottom: 15px;
+}
+
+.sr-only {
+    /* Mantenerlo oculto para accesibilidad */
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0,0,0,0);
+    border: 0;
+}
+
+/* Subida y preview de foto */
+.foto-upload input[type="file"] {
+    display: block;
+    padding: 10px 0; 
+}
+
+.preview-container {
+    margin-top: 15px;
+    padding: 15px;
+    border: 1px dashed var(--color-border);
+    border-radius: 8px;
+    text-align: center;
+}
+
+.preview-container p {
+    color: var(--color-text-secondary);
+    margin-bottom: 10px;
+    font-style: italic;
+}
+
+.preview-foto {
+    width: 120px; 
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid var(--color-secondary); 
+    box-shadow: 0 0 15px rgba(255, 152, 0, 0.6);
+}
+
+/* Acciones (Botones) */
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.form-actions .btn-primary {
+    /* Botón Guardar - Azul/Cyan (Primary) */
+    background-color: var(--color-primary);
+    color: var(--color-bg-dark);
+    width: auto; 
+    padding: 10px 30px;
+    font-size: 1.1em;
+    margin-top: 0;
+}
+
+.form-actions .btn-primary:hover {
+    background-color: var(--color-primary-hover);
+}
+
+.form-actions .btn-secondary {
+    /* Botón Cancelar - Gris neutro */
+    background-color: var(--color-text-secondary); 
+    color: var(--color-bg-dark);
+    width: auto;
+    padding: 10px 30px;
+    font-size: 1.1em;
+}
+
+.form-actions .btn-secondary:hover {
+    background-color: #909090;
+    transform: translateY(-1px);
+}
+
+/* RESPONSIVIDAD */
+@media (max-width: 600px) {
+    .form-editar-acerca {
+        padding: 20px;
+        gap: 15px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .form-actions .btn-primary,
+    .form-actions .btn-secondary {
+        width: 100%;
+        padding: 12px;
+    }
+}
